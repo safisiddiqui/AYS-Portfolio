@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYS Art | Murals, Venetian Plaster & Custom Art | Chicago</title>
+<meta name="description" content="Hand-painted murals, Venetian plaster, gold leaf, henna, florals, and custom commissions by Ayesha Omar. Serving Chicago and the western suburbs.">
+<meta property="og:title" content="AYS Art | Canvas to Concrete">
+<meta property="og:description" content="Hand-painted murals, Venetian plaster, gold leaf, henna, and custom art in Chicago.">
+<meta property="og:image" content="images/mural-final-wide.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F4EFE5;
+  --canvas-2:#ECE4D3;
+  --green:#1C4A42;
+  --green-deep:#10312A;
+  --ink:#223530;
+  --gold:#B9944E;
+  --gold-2:#D8C08B;
+  --blossom:#D9A6A6;
+  --disp:"Fraunces",serif;
+  --body:"Karla",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--canvas);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.06;letter-spacing:-0.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.eyebrow.on-dark{color:var(--gold-2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- texture for plaster sections ---------- */
+.plaster{position:relative;background:radial-gradient(140% 100% at 18% 0%,#25574d 0%,var(--green) 55%,#173f38 100%);color:var(--canvas)}
+.plaster::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E")}
+.plaster>*{position:relative;z-index:1}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s;backdrop-filter:blur(0px)}
+nav.scrolled{background:rgba(244,239,229,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(34,53,48,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);max-width:1400px;margin:0 auto}
+.wordmark{font-family:var(--disp);font-style:italic;font-size:26px;color:var(--ink)}
+.wordmark span{color:var(--gold)}
+.nav-links{display:flex;gap:34px;align-items:center;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;letter-spacing:.04em;position:relative}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--gold);transition:width .25s}
+.nav-links a:not(.btn):hover::after{width:100%}
+.btn{display:inline-block;background:var(--gold);color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.03em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(185,148,78,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(34,53,48,.35)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+.btn.light{background:var(--canvas);color:var(--green)}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--canvas);z-index:49;padding:110px 32px;flex-direction:column;gap:28px}
+.mobile-menu a{font-family:var(--disp);font-size:32px}
+.mobile-menu.open{display:flex}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,4vw,64px);padding:120px clamp(20px,4vw,56px) 60px;max-width:1400px;margin:0 auto;position:relative}
+.hero h1{font-size:clamp(52px,7.4vw,108px);font-weight:300}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.hero p.lede{margin:26px 0 34px;max-width:46ch;font-size:clamp(16px,1.3vw,19px);color:#3d534c}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero .small-note{margin-top:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b7d76}
+.hero-art{position:relative}
+.arch{border-radius:390px 390px 22px 22px;overflow:hidden;box-shadow:0 30px 60px rgba(34,53,48,.22)}
+.arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero .arch{aspect-ratio:3/4;max-height:76vh}
+.hero .arch:hover img{transform:scale(1.03)}
+.hero-caption{margin-top:14px;font-size:13px;color:#6b7d76;font-style:italic;text-align:right}
+
+/* gold vine signature */
+.vine{position:absolute;pointer-events:none;z-index:0}
+.vine path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.6s ease .2s}
+.vine .leaf{stroke-width:1.8}
+.drawn path{stroke-dashoffset:0}
+.vine-hero{left:-30px;bottom:-10px;width:230px;opacity:.9}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--green);color:var(--gold-2);overflow:hidden;padding:16px 0;border-top:1px solid rgba(216,192,139,.25);border-bottom:1px solid rgba(216,192,139,.25)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 36s linear infinite}
+.marquee span{font-family:var(--disp);font-style:italic;font-size:19px;white-space:nowrap;padding:0 22px}
+.marquee i{font-style:normal;color:var(--blossom)}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(72px,9vw,130px) 0}
+.section-head{max-width:820px;margin-bottom:clamp(36px,5vw,64px)}
+.section-head h2{font-size:clamp(36px,4.6vw,64px);margin:14px 0 18px}
+.section-head p{color:#3d534c;max-width:58ch}
+.plaster .section-head p{color:#cfdad2}
+
+/* featured: nursery */
+.meta-line{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b7d76;margin-bottom:8px}
+.progress-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.progress-row figure{position:relative;border-radius:14px;overflow:hidden}
+.progress-row img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.progress-row figcaption{position:absolute;left:12px;bottom:12px;background:rgba(244,239,229,.92);padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:.08em;font-weight:600}
+.big-final{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(34,53,48,.18)}
+.detail-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.detail-row .arch{aspect-ratio:3/4;border-radius:200px 200px 16px 16px}
+.detail-row figcaption{margin-top:10px;font-size:13.5px;color:#6b7d76;font-style:italic}
+
+/* featured: culture shock bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.bento a{border-radius:16px;overflow:hidden;position:relative;display:block}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bento a:hover img{transform:scale(1.05)}
+.bento .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-size:12.5px;letter-spacing:.06em;color:#fff;background:linear-gradient(transparent,rgba(16,49,42,.75));opacity:0;transition:opacity .3s}
+.bento a:hover .cap,.bento a:focus-visible .cap{opacity:1}
+.b-tall{grid-row:span 2}
+.b-wide{grid-column:span 2}
+.b-big{grid-column:span 2;grid-row:span 2}
+
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px)}
+.svc{background:#fff;border-radius:20px;padding:18px 18px 26px;box-shadow:0 6px 24px rgba(34,53,48,.07);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(34,53,48,.13)}
+.svc .arch{aspect-ratio:1/1.05;border-radius:170px 170px 12px 12px;box-shadow:none;margin-bottom:20px}
+.svc h3{font-size:24px;margin-bottom:8px}
+.svc p{font-size:15px;color:#4a5f58}
+.svc .tag{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+/* gallery */
+.masonry{columns:3;column-gap:16px}
+.masonry a{display:block;margin-bottom:16px;border-radius:14px;overflow:hidden;position:relative}
+.masonry img{width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.masonry a:hover img{transform:scale(1.04)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.about-grid .arch{aspect-ratio:3/4}
+.about-grid blockquote{font-family:var(--disp);font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.4;margin:24px 0;color:var(--green)}
+.sig{font-family:var(--disp);font-style:italic;font-size:22px;color:var(--gold)}
+.ig-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;font-weight:600}
+.ig-row a{border-bottom:1px solid var(--gold-2);padding-bottom:2px}
+.ig-row a:hover{color:var(--gold)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,28px);counter-reset:step}
+.step{border-top:1px solid rgba(216,192,139,.4);padding-top:22px}
+.step h3{font-size:21px;margin:10px 0 8px;color:var(--canvas)}
+.step p{font-size:14.5px;color:#cfdad2}
+.step .num{font-family:var(--disp);font-style:italic;font-size:15px;color:var(--gold-2)}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(40px,5.4vw,76px);color:var(--canvas);max-width:16ch;margin:16px auto 22px}
+.contact h2 em{color:var(--gold-2)}
+.contact p{color:#cfdad2;max-width:52ch;margin:0 auto 36px}
+.contact .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact .loc{margin-top:40px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fb3ab}
+
+/* footer */
+footer{background:var(--green-deep);color:#9fb3ab;padding:34px 0;font-size:13.5px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .wordmark{color:var(--canvas);font-size:22px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(16,49,42,.94);z-index:90;display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:88vw;max-height:84vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:none;border:none;color:var(--canvas);font-size:34px;cursor:pointer;padding:16px;font-family:var(--body)}
+.lb .close{top:16px;right:20px}
+.lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb .next{right:12px;top:50%;transform:translateY(-50%)}
+.lb button:hover{color:var(--gold-2)}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .vine path{stroke-dashoffset:0;transition:none}
+  .arch img,.bento img,.masonry img{transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:110px;min-height:auto}
+  .hero-art{max-width:520px}
+  .nav-links{display:none}
+  .burger{display:block}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .masonry{columns:2}
+  .about-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .progress-row{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .progress-row figure:last-child{grid-column:span 2}
+  .detail-row{grid-template-columns:1fr;max-width:380px}
+  .services-grid{grid-template-columns:1fr}
+  .masonry{columns:1}
+  .steps{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr;grid-auto-rows:240px}
+  .b-wide,.b-big{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">AYS<span>&nbsp;Art</span></a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Commissions</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a class="btn" href="#contact">Start a commission</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work">Work</a>
+  <a href="#services">Commissions</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#about">About</a>
+  <a href="#contact">Start a commission</a>
+</div>
+
+<header class="hero" id="top">
+  <div>
+    <p class="eyebrow reveal">Ayesha Omar &middot; Chicago</p>
+    <h1 class="reveal d1">Canvas to<br><em>concrete.</em></h1>
+    <p class="lede reveal d2">Hand-painted murals, Venetian plaster, gold leaf, henna, florals, and custom art for homes, weddings, and businesses across Chicagoland. Every piece designed with you, made by hand, one of one.</p>
+    <div class="cta-row reveal d3">
+      <a class="btn" href="#contact">Start a commission</a>
+      <a class="btn ghost" href="#work">See the work</a>
+    </div>
+    <p class="small-note reveal d3">Self-taught &middot; Painting since 2015</p>
+  </div>
+  <div class="hero-art reveal d2">
+    <svg class="vine vine-hero" viewBox="0 0 200 300" aria-hidden="true">
+      <path d="M100 300 C 90 240, 120 210, 100 160 C 85 120, 115 90, 100 40" />
+      <path class="leaf" d="M100 220 C 75 210, 60 190, 62 168 C 85 172, 98 195, 100 220 Z" />
+      <path class="leaf" d="M102 150 C 128 142, 145 122, 144 100 C 120 104, 106 126, 102 150 Z" />
+      <path class="leaf" d="M99 80 C 76 70, 64 52, 66 32 C 88 38, 98 58, 99 80 Z" />
+    </svg>
+    <div class="arch"><img src="images/hero-ayesha.jpg" alt="Ayesha Omar at Culture Shock, in front of her Venetian plaster and gold leaf wall" fetchpriority="high"></div>
+    <p class="hero-caption">The artist at Culture Shock, Chicago</p>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Murals <i>&#10022;</i></span><span>Venetian Plaster <i>&#10022;</i></span><span>Gold Leaf <i>&#10022;</i></span><span>Henna <i>&#10022;</i></span><span>Florals <i>&#10022;</i></span><span>Calligraphy <i>&#10022;</i></span><span>Digital Art <i>&#10022;</i></span><span>Custom Pieces <i>&#10022;</i></span>
+    <span>Murals <i>&#10022;</i></span><span>Venetian Plaster <i>&#10022;</i></span><span>Gold Leaf <i>&#10022;</i></span><span>Henna <i>&#10022;</i></span><span>Florals <i>&#10022;</i></span><span>Calligraphy <i>&#10022;</i></span><span>Digital Art <i>&#10022;</i></span><span>Custom Pieces <i>&#10022;</i></span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>The cherry blossom nursery</h2>
+      <p class="meta-line"><span>Private home</span><span>Lombard, IL</span><span>2026</span></p>
+      <p>A full-wall landscape for a baby girl's room, with one catch: a window in the middle of the wall. The composition was designed around it, so the real window sits inside the painted scene. Blocked in values first, built up layer by layer, finished with the details that make it hers: a sleeping bunny, two swans, kittens on the path, and a family of three by the water.</p>
+    </div>
+    <div class="progress-row">
+      <figure class="reveal"><img src="images/mural-progress-1.jpg" alt="Mural progress: blocking the composition" loading="lazy"><figcaption>01 &middot; Blocking</figcaption></figure>
+      <figure class="reveal d1"><img src="images/mural-progress-2.jpg" alt="Mural progress: building the landscape" loading="lazy"><figcaption>02 &middot; Building</figcaption></figure>
+      <figure class="reveal d2"><img src="images/mural-progress-3.jpg" alt="Mural progress: refining before detail work" loading="lazy"><figcaption>03 &middot; Refining</figcaption></figure>
+    </div>
+    <div class="big-final reveal"><img src="images/mural-final-wide.jpg" alt="Finished cherry blossom nursery mural, full wall" loading="lazy"></div>
+    <div class="detail-row">
+      <figure class="reveal"><div class="arch"><img src="images/mural-detail-bunny.jpg" alt="Detail: sleeping bunny in the wildflowers" loading="lazy"></div><figcaption>A bunny asleep in the wildflowers</figcaption></figure>
+      <figure class="reveal d1"><div class="arch"><img src="images/mural-detail-swans.jpg" alt="Detail: two swans on the lake" loading="lazy"></div><figcaption>Two swans out on the water</figcaption></figure>
+      <figure class="reveal d2"><div class="arch"><img src="images/mural-detail-flowers.jpg" alt="Detail: garden with butterfly" loading="lazy"></div><figcaption>The garden, flower by flower</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="plaster">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow on-dark">Selected work</p>
+      <h2>Culture Shock, Chicago</h2>
+      <p class="meta-line" style="color:#9fb3ab"><span>Restaurant interior</span><span>Commissioned</span><span>2026</span></p>
+      <p>The full art and texture treatment for a new restaurant: hand-troweled Venetian plaster, a ceiling medallion of Arabic calligraphy composed as a yin and yang, a hand-painted cityscape of world landmarks, stenciled relief finished in gold leaf, and botanical line work across the dining room. All of it painted inside a live build-out.</p>
+    </div>
+    <div class="bento">
+      <a href="images/cs-ceiling-wide.jpg" class="b-big lb-item reveal"><img src="images/cs-ceiling-wide.jpg" alt="Arabic calligraphy ceiling medallion" loading="lazy"><span class="cap">Calligraphy ceiling, painted overhead by hand</span></a>
+      <a href="images/cs-skyline.jpg" class="b-tall lb-item reveal d1"><img src="images/cs-skyline.jpg" alt="Cityscape silhouette mural of world landmarks across the dining room" loading="lazy"><span class="cap">World landmarks, floor to ceiling</span></a>
+      <a href="images/cs-cityscape.jpg" class="b-tall lb-item reveal d2"><img src="images/cs-cityscape.jpg" alt="Hand-painted cityscape line mural" loading="lazy"><span class="cap">Cityscape of world landmarks, signed</span></a>
+      <a href="images/cs-plaster-gold.jpg" class="lb-item reveal"><img src="images/cs-plaster-gold.jpg" alt="Textured plaster with gold leaf damask" loading="lazy"><span class="cap">Relief texture with gold leaf</span></a>
+      <a href="images/cs-stencil-tile.jpg" class="lb-item reveal d1"><img src="images/cs-stencil-tile.jpg" alt="Stenciled tile relief column" loading="lazy"><span class="cap">Stenciled tile relief</span></a>
+      <a href="images/cs-lotus.jpg" class="lb-item reveal"><img src="images/cs-lotus.jpg" alt="Lotus line painting on gold wall" loading="lazy"><span class="cap">Lotus line work</span></a>
+      <a href="images/cs-blossom.jpg" class="lb-item reveal d1"><img src="images/cs-blossom.jpg" alt="Blossom branch painted in restaurant corner" loading="lazy"><span class="cap">Blossoms in the corners you almost miss</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:var(--canvas-2)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Commissions</p>
+      <h2>What she makes</h2>
+      <p>Every commission starts as a conversation and ends as something that only exists once. Here is the range.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal">
+        <div class="arch"><img src="images/nursery-asiya.jpg" alt="Nursery name calligraphy with cherry blossoms" loading="lazy"></div>
+        <h3>Murals &amp; wall art</h3>
+        <p>Full-wall landscapes, nurseries, name walls, and statement pieces for homes and businesses.</p>
+        <span class="tag">Homes &middot; Restaurants &middot; Nurseries</span>
+      </div>
+      <div class="svc reveal d1">
+        <div class="arch"><img src="images/cs-plaster-gold.jpg" alt="Venetian plaster with gold leaf" loading="lazy"></div>
+        <h3>Venetian plaster &amp; gold leaf</h3>
+        <p>Hand-troweled texture, stenciled relief, and gold leaf finishes that make a wall feel like an heirloom.</p>
+        <span class="tag">Texture &middot; Stencil &middot; Gilding</span>
+      </div>
+      <div class="svc reveal d2">
+        <div class="arch"><img src="images/henna.jpg" alt="Fresh bridal henna, full hand and forearm" loading="lazy"></div>
+        <h3>Henna &amp; mehndi</h3>
+        <p>Bridal henna, party bookings, and Eid events. The original craft, since 2015.</p>
+        <span class="tag">Bridal &middot; Parties &middot; Events</span>
+      </div>
+      <div class="svc reveal">
+        <div class="arch"><img src="images/florals.jpg" alt="Custom bouquet trio in pinks and creams" loading="lazy"></div>
+        <h3>Florals &amp; garlands</h3>
+        <p>Custom bouquets and wedding garlands, built fresh for nikkahs, showers, and special occasions.</p>
+        <span class="tag">Weddings &middot; Occasions</span>
+      </div>
+      <div class="svc reveal d1">
+        <div class="arch"><img src="images/cs-ceiling-close.jpg" alt="Arabic calligraphy ceiling detail" loading="lazy"></div>
+        <h3>Calligraphy</h3>
+        <p>Arabic calligraphy on walls, ceilings, canvas, and gifts. From a name over a crib to a dining room ceiling.</p>
+        <span class="tag">Arabic &middot; Script &middot; Custom</span>
+      </div>
+      <div class="svc reveal d2">
+        <div class="arch"><img src="images/tote-final.jpg" alt="Hand-painted custom tote bag" loading="lazy"></div>
+        <h3>Custom pieces</h3>
+        <p>Hand-painted totes, guest-book trees, framed canvas, and digital portraits. Bring the idea, she makes it real.</p>
+        <span class="tag">Totes &middot; Canvas &middot; Digital</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2>Recent work</h2>
+      <p>Tap any piece to see it up close.</p>
+    </div>
+    <div class="masonry">
+      <a href="images/ayesha-nursery.jpg" class="lb-item reveal"><img src="images/ayesha-nursery.jpg" alt="Ayesha with the finished nursery mural" loading="lazy"></a>
+      <a href="images/nursery-asiya.jpg" class="lb-item reveal"><img src="images/nursery-asiya.jpg" alt="Asiya nursery name calligraphy with blossom branches" loading="lazy"></a>
+      <a href="images/guest-tree.jpg" class="lb-item reveal"><img src="images/guest-tree.jpg" alt="Wedding guest-book tree canvas" loading="lazy"></a>
+      <a href="images/cs-ceiling-close.jpg" class="lb-item reveal"><img src="images/cs-ceiling-close.jpg" alt="Calligraphy ceiling close-up" loading="lazy"></a>
+      <a href="images/digital-portrait.jpg" class="lb-item reveal"><img src="images/digital-portrait.jpg" alt="Digital couple portrait" loading="lazy"></a>
+      <a href="images/tote-final.jpg" class="lb-item reveal"><img src="images/tote-final.jpg" alt="Hand-painted tote bag with Arabic calligraphy" loading="lazy"></a>
+      <a href="images/mural-detail-swans.jpg" class="lb-item reveal"><img src="images/mural-detail-swans.jpg" alt="Swans painted on the lake" loading="lazy"></a>
+      <a href="images/cs-lotus.jpg" class="lb-item reveal"><img src="images/cs-lotus.jpg" alt="Lotus line painting" loading="lazy"></a>
+      <a href="images/henna.jpg" class="lb-item reveal"><img src="images/henna.jpg" alt="Fresh henna, full hand and forearm" loading="lazy"></a>
+      <a href="images/florals.jpg" class="lb-item reveal"><img src="images/florals.jpg" alt="Custom bouquet trio for a bridal shower" loading="lazy"></a>
+      <a href="images/cs-blossom.jpg" class="lb-item reveal"><img src="images/cs-blossom.jpg" alt="Painted blossom branch" loading="lazy"></a>
+      <a href="images/mural-detail-bunny.jpg" class="lb-item reveal"><img src="images/mural-detail-bunny.jpg" alt="Bunny detail in mural garden" loading="lazy"></a>
+      <a href="images/garland-1.jpg" class="lb-item reveal"><img src="images/garland-1.jpg" alt="Fresh floral garlands in pink and white" loading="lazy"></a>
+      <a href="images/cs-pillar.jpg" class="lb-item reveal"><img src="images/cs-pillar.jpg" alt="Stenciled relief pillar with gold leaf at Culture Shock" loading="lazy"></a>
+      <a href="images/calligraphy-canvas.jpg" class="lb-item reveal"><img src="images/calligraphy-canvas.jpg" alt="Arabic calligraphy in gold on canvas" loading="lazy"></a>
+      <a href="images/garland-2.jpg" class="lb-item reveal"><img src="images/garland-2.jpg" alt="Fresh floral jewelry set with pearl details" loading="lazy"></a>
+      <a href="images/billie-portrait.jpg" class="lb-item reveal"><img src="images/billie-portrait.jpg" alt="Hand-painted portrait on canvas" loading="lazy"></a>
+      <a href="images/plaster-canvas.jpg" class="lb-item reveal"><img src="images/plaster-canvas.jpg" alt="Textured plaster leaf canvas for a client home" loading="lazy"></a>
+      <a href="images/minnie-canvas.jpg" class="lb-item reveal"><img src="images/minnie-canvas.jpg" alt="Custom name canvas commission" loading="lazy"></a>
+      <a href="images/mural-final-tall.jpg" class="lb-item reveal"><img src="images/mural-final-tall.jpg" alt="Cherry blossom nursery mural, finished wall" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--canvas-2)">
+  <div class="wrap about-grid">
+    <div class="reveal"><div class="arch"><img src="images/ayesha-cultureshock.jpg" alt="Ayesha Omar in front of her Culture Shock cityscape mural" loading="lazy"></div></div>
+    <div>
+      <p class="eyebrow reveal">About the artist</p>
+      <h2 class="reveal d1" style="font-size:clamp(34px,4vw,56px);margin:14px 0 10px">Ayesha Omar</h2>
+      <p class="reveal d1">Self-taught, and proud of it. I started with henna in 2015, built a client base one booking at a time, and kept following the work wherever it grew: murals, Venetian plaster, gold leaf, calligraphy, florals, digital portraits. Ten years in, the craft has changed but the job hasn't. Someone describes something they can only half explain, and I find the way to make it real in their space.</p>
+      <blockquote class="reveal d2">"Every commission starts with a picture in someone's head. My work is getting it onto the wall."</blockquote>
+      <p class="sig reveal d2">Ayesha</p>
+      <div class="ig-row reveal d3">
+        <a href="https://www.instagram.com/a.y.s.art" target="_blank" rel="noopener">@a.y.s.art &middot; murals</a>
+        <a href="https://www.instagram.com/ayeshenna?igsh=cnNzazB2ajZjM28y" target="_blank" rel="noopener">@ayeshenna &middot; henna</a>
+        <a href="https://www.instagram.com/aysblooms_?igsh=MWVrdmhkcnB2bXpj" target="_blank" rel="noopener">@aysblooms_ &middot; florals</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plaster" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow on-dark">How it works</p>
+      <h2>From idea to reveal</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><p class="num">Step 01</p><h3>Share the idea</h3><p>Send a message with what you're imagining, the space or occasion, and any photos or inspiration you've saved.</p></div>
+      <div class="step reveal d1"><p class="num">Step 02</p><h3>Concept &amp; quote</h3><p>You get a direction, a palette, and a clear quote before anything starts. Nothing is painted until you love the plan.</p></div>
+      <div class="step reveal d2"><p class="num">Step 03</p><h3>The making</h3><p>Painted, troweled, gilded, or drawn by hand, with progress updates along the way.</p></div>
+      <div class="step reveal d3"><p class="num">Step 04</p><h3>The reveal</h3><p>The finished piece, in your space, one of one. Signed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plaster contact" id="contact" style="background:var(--green-deep)">
+  <div class="wrap">
+    <p class="eyebrow on-dark reveal">Commissions open</p>
+    <h2 class="reveal d1">Let's make something <em>one of one.</em></h2>
+    <p class="reveal d2">Murals, plaster, henna bookings, florals, or a custom piece you can't find anywhere because it doesn't exist yet. Send the idea and Ayesha will take it from there.</p>
+    <div class="cta-row reveal d3">
+      <a class="btn light" href="mailto:ayeshaomar88@gmail.com?subject=Commission%20inquiry">Email Ayesha</a>
+      <a class="btn" href="https://www.instagram.com/a.y.s.art" target="_blank" rel="noopener">DM on Instagram</a>
+    </div>
+    <p class="loc reveal d3">Lombard, IL &middot; Serving Chicago &amp; the western suburbs</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a class="wordmark" href="#top">AYS<span>&nbsp;Art</span></a>
+    <p>&copy; 2026 AYS Art &middot; Ayesha Omar &middot; All work original and hand-made</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer">
+  <button class="close" aria-label="Close">&times;</button>
+  <button class="prev" aria-label="Previous">&#8249;</button>
+  <img src="" alt="Enlarged artwork">
+  <button class="next" aria-label="Next">&#8250;</button>
+</div>
+
+<script>
+// nav scroll state
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>24),{passive:true});
+
+// mobile menu
+const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+// reveal + vine draw
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('vine')?'drawn':'in');io.unobserve(e.target);}
+}),{threshold:.15});
+document.querySelectorAll('.reveal,.vine').forEach(el=>io.observe(el));
+
+// lightbox
+const items=[...document.querySelectorAll('.lb-item')];
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
+let idx=0;
+function show(i){idx=(i+items.length)%items.length;lbImg.src=items[idx].getAttribute('href');lbImg.alt=items[idx].querySelector('img').alt;lb.classList.add('open');document.body.style.overflow='hidden';}
+function hide(){lb.classList.remove('open');document.body.style.overflow='';}
+items.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i);}));
+lb.querySelector('.close').addEventListener('click',hide);
+lb.querySelector('.prev').addEventListener('click',()=>show(idx-1));
+lb.querySelector('.next').addEventListener('click',()=>show(idx+1));
+lb.addEventListener('click',e=>{if(e.target===lb)hide();});
+addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')hide();
+  if(e.key==='ArrowLeft')show(idx-1);
+  if(e.key==='ArrowRight')show(idx+1);
+});
+</script>
+</body>
+</html>
